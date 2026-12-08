@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu | SKM Meal Station</title>
+<meta name="description" content="Full menu of SKM Meal Station: Maggi, rolls, sandwiches, puffs, donuts, ice creams, chips and more.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="container nav">
+    <a class="brand" href="index.html">
+      <img src="images/logo.png" alt="SKM Meal Station logo">
+      <span><b>SKM Meal Station</b><small>The Ultimate Soul Food</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <nav id="nav"><ul><li><a href="index.html">Home</a></li><li><a href="menu.html" class=active>Menu</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+  </div>
+</header>
+
+<div class="page-head"><div class="container">
+  <h1>Our Menu</h1>
+  <p>Filter by category or search for your favourite.</p>
+</div></div>
+<section>
+  <div class="container">
+    <input class="search" id="search" type="search" placeholder="Search e.g. Maggi, donuts…" aria-label="Search the menu">
+    <div class="filters" id="filters" role="group" aria-label="Menu categories"></div>
+    <div class="items" id="items" aria-live="polite"></div>
+    <p class="empty" id="empty">No items match your search. Try another word.</p>
+    <p class="note">💡 Items marked <b>Freshly made</b> are prepared on the spot. Prices and daily availability can change, so please ask at the counter.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p><b>SKM Meal Station</b> · PES University Boys Hostel, Ring Road, Bengaluru</p>
+    <p>Student project (Web Development) · Built with the owner's permission · &copy; <span id="year"></span></p>
+  </div>
+</footer>
+<script src="js/script.js"></script>
+</body>
+</html>

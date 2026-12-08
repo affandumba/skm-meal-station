@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | SKM Meal Station</title>
+<meta name="description" content="Contact SKM Meal Station or send a pre-order request.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="container nav">
+    <a class="brand" href="index.html">
+      <img src="images/logo.png" alt="SKM Meal Station logo">
+      <span><b>SKM Meal Station</b><small>The Ultimate Soul Food</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <nav id="nav"><ul><li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li><li><a href="about.html">About</a></li><li><a href="contact.html" class=active>Contact</a></li></ul></nav>
+  </div>
+</header>
+
+<div class="page-head"><div class="container">
+  <h1>Contact &amp; Pre-orders</h1>
+  <p>Ask a question or send an order request. It opens WhatsApp with your message ready to send.</p>
+</div></div>
+<section>
+  <div class="container contact-grid">
+    <div class="info">
+      <p class="eyebrow">Find us</p>
+      <h2>Visit the counter</h2>
+      <p>📍 PES University Boys Hostel, Ring Road, Bengaluru</p>
+      <p>⏰ 9:00 AM – 11:00 PM (longer during exams)</p>
+      <p>💬 WhatsApp: use the form, or message the counter directly.</p>
+      <p class="note">Walk-ins are always welcome. Use the form if you'd like to pre-order or ask about an item.</p>
+    </div>
+    <form id="orderForm" novalidate>
+      <label for="name">Your name</label>
+      <input id="name" name="name" type="text" autocomplete="name">
+      <div class="err" id="eName">Please enter your name.</div>
+
+      <label for="room">Room number / block</label>
+      <input id="room" name="room" type="text">
+      <div class="err" id="eRoom">Please enter your room or block.</div>
+
+      <label for="kind">What is this about?</label>
+      <select id="kind" name="kind">
+        <option>Pre-order</option>
+        <option>Question about the menu</option>
+        <option>Feedback</option>
+      </select>
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" placeholder="e.g. 2 cheese Maggi and a cold drink at 9 PM"></textarea>
+      <div class="err" id="eMsg">Please write a short message.</div>
+
+      <br>
+      <button class="btn" type="submit">Send on WhatsApp</button>
+      <div class="ok" id="ok">Thanks! WhatsApp should open with your message. Just press send.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p><b>SKM Meal Station</b> · PES University Boys Hostel, Ring Road, Bengaluru</p>
+    <p>Student project (Web Development) · Built with the owner's permission · &copy; <span id="year"></span></p>
+  </div>
+</footer>
+<script src="js/script.js"></script>
+</body>
+</html>
