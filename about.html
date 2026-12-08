@@ -5,59 +5,105 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About | SKM Meal Station</title>
 <meta name="description" content="About SKM Meal Station, the hostel snack counter at PES University Boys Hostel, Ring Road.">
+<meta name="theme-color" content="#14173A">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+
+<div id="progress"></div>
+<div class="cursor"></div><div class="cursor-dot"></div>
 <header class="site">
   <div class="container nav">
     <a class="brand" href="index.html">
       <img src="images/logo.png" alt="SKM Meal Station logo">
       <span><b>SKM Meal Station</b><small>The Ultimate Soul Food</small></span>
     </a>
-    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
-    <nav id="nav"><ul><li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li><li><a href="about.html" class=active>About</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+    <nav id="nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li><li><a href="about.html" class=active>About</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+    <div class="tools">
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle night mode">🌙</button>
+      <button class="icon-btn" id="trayBtn" aria-label="Open pre-order tray">🛒<span class="badge" id="trayBadge">0</span></button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    </div>
   </div>
 </header>
 
-<div class="page-head"><div class="container">
-  <h1>About SKM Meal Station</h1>
-  <p>The Ultimate Soul Food, for the people who live in the hostel.</p>
-</div></div>
+<div id="scrim"></div>
+<aside id="tray" aria-label="Pre-order tray">
+  <header><h3>Your tray</h3><button class="icon-btn" id="trayClose" aria-label="Close tray" style="background:var(--surface-2);color:var(--head)">✕</button></header>
+  <div id="trayList"></div>
+  <footer>
+    <input id="trayName" placeholder="Your name" autocomplete="name">
+    <input id="trayRoom" placeholder="Room / block">
+    <button class="btn" id="traySend" type="button">Send order on WhatsApp</button>
+    <button class="link-btn" id="trayClear" type="button">Clear tray</button>
+  </footer>
+</aside>
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" aria-label="Back to top">↑</button>
+
+<main>
+<div class="page-head">
+  <div class="blob b1" style="opacity:.35"></div><div class="blob b2" style="opacity:.3"></div><div class="grain"></div>
+  <div class="container"><span class="eyebrow" style="color:var(--orange-l)">SKM Meal Station</span><h1>About <em>SKM</em></h1><p>The Ultimate Soul Food, for the people who live in the hostel.</p></div>
+</div>
 <section>
   <div class="container split">
-    <figure><img src="images/sign-banner.jpg" alt="SKM Meal Station logo and tagline on the wall" width="1600" height="420"></figure>
-    <div>
-      <p class="eyebrow">Our story</p>
-      <h2>A small counter with a big following</h2>
+    <div class="photo" data-reveal style="aspect-ratio:1/1"><img src="images/sign.jpg" alt="SKM Meal Station signboard with logo and tagline"></div>
+    <div data-reveal>
+      <span class="eyebrow">Our story</span>
+      <h2 style="margin:.8rem 0 1rem">A small counter with a big following</h2>
       <p class="lead">SKM Meal Station is the snack and meal counter at the PES University Boys Hostel on Ring Road. Two people run it in shifts so students can grab something hot, sweet or cold from the start of the day until late night.</p>
-      <p class="lead" style="margin-top:.8rem">From a quick Maggi between classes to a peri peri fries break during exams, the idea is simple: good food, close by, whenever you need it.</p>
+      <p class="lead" style="margin-top:1rem">From a quick Maggi between classes to peri peri fries during exams, the idea is simple: good food, close by, whenever you need it.</p>
     </div>
   </div>
 </section>
-<section class="alt">
+<section style="background:var(--surface-2)">
+  <div class="container">
+    <div style="text-align:center" data-reveal><span class="eyebrow">What we stand for</span><h2 style="margin-top:.8rem">Made for hostel life</h2></div>
+    <div class="values">
+      <div class="value" data-reveal><div class="ico">🔥</div><h3>Hot &amp; fresh</h3><p>Maggi, rolls, sandwiches and omelettes made on the spot.</p></div>
+      <div class="value" data-reveal><div class="ico">⏰</div><h3>Always nearby</h3><p>No leaving the hostel. Open from 9 AM to around 11 PM.</p></div>
+      <div class="value" data-reveal><div class="ico">📚</div><h3>Exam-ready</h3><p>Extended hours when the books come out.</p></div>
+      <div class="value" data-reveal><div class="ico">🤝</div><h3>By students, for students</h3><p>A two-person team that knows exactly what you crave.</p></div>
+    </div>
+  </div>
+</section>
+<section>
   <div class="container split">
-    <div>
-      <p class="eyebrow">Opening hours</p>
-      <h2>When to find us</h2>
+    <div data-reveal>
+      <span class="eyebrow">Opening hours</span>
+      <h2 style="margin:.8rem 0 1rem">When to find us</h2>
       <table class="hours">
-        <tr><td>Monday – Sunday</td><td>9:00 AM – 11:00 PM</td></tr>
+        <tr id="hoursToday"><td>Every day</td><td>9:00 AM – 11:00 PM</td></tr>
         <tr><td>Exam weeks</td><td>Extended hours</td></tr>
       </table>
-      <p class="note">Timings may vary slightly with shifts. Please confirm at the counter.</p>
+      <p class="note">Timings can vary slightly with shifts. Please confirm at the counter.</p>
     </div>
-    <div class="cards" style="margin:0">
-      <div class="card"><div class="ico">👥</div><h3>Two-person team</h3><p>Working in shifts through the day.</p></div>
-      <div class="card"><div class="ico">🎯</div><h3>Our goal</h3><p>Fast, tasty, affordable food for students.</p></div>
-    </div>
+    <div data-reveal style="text-align:center"><div style="font-size:7rem">👨‍🍳</div><p class="lead" style="margin:0 auto">Two people. Two shifts. One goal: keep the hostel happy and fed.</p></div>
   </div>
 </section>
 
-<footer>
+</main>
+
+<footer class="site">
   <div class="container">
-    <p><b>SKM Meal Station</b> · PES University Boys Hostel, Ring Road, Bengaluru</p>
-    <p>Student project (Web Development) · Built with the owner's permission · &copy; <span id="year"></span></p>
+    <div class="cols">
+      <div><h4>SKM Meal Station</h4><p>The Ultimate Soul Food, served at the PES University Boys Hostel, Ring Road, Bengaluru.</p></div>
+      <div><h4>Explore</h4><a href="index.html">Home</a><a href="menu.html">Menu</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+      <div><h4>Hours</h4><p>Every day<br>9:00 AM – 11:00 PM<br>Later during exams</p></div>
+    </div>
+    <div class="big" aria-hidden="true">SKM</div>
+    <div class="copy">Student project for Web Development · Built with the owner's permission · &copy; <span id="year"></span></div>
   </div>
 </footer>
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/vendor/lenis.min.js"></script>
 <script src="js/script.js"></script>
 </body>
 </html>

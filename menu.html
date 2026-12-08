@@ -5,40 +5,80 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Menu | SKM Meal Station</title>
 <meta name="description" content="Full menu of SKM Meal Station: Maggi, rolls, sandwiches, puffs, donuts, ice creams, chips and more.">
+<meta name="theme-color" content="#14173A">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+
+<div id="progress"></div>
+<div class="cursor"></div><div class="cursor-dot"></div>
 <header class="site">
   <div class="container nav">
     <a class="brand" href="index.html">
       <img src="images/logo.png" alt="SKM Meal Station logo">
       <span><b>SKM Meal Station</b><small>The Ultimate Soul Food</small></span>
     </a>
-    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
-    <nav id="nav"><ul><li><a href="index.html">Home</a></li><li><a href="menu.html" class=active>Menu</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+    <nav id="nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="menu.html" class=active>Menu</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+    <div class="tools">
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle night mode">🌙</button>
+      <button class="icon-btn" id="trayBtn" aria-label="Open pre-order tray">🛒<span class="badge" id="trayBadge">0</span></button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    </div>
   </div>
 </header>
 
-<div class="page-head"><div class="container">
-  <h1>Our Menu</h1>
-  <p>Filter by category or search for your favourite.</p>
-</div></div>
-<section>
+<div id="scrim"></div>
+<aside id="tray" aria-label="Pre-order tray">
+  <header><h3>Your tray</h3><button class="icon-btn" id="trayClose" aria-label="Close tray" style="background:var(--surface-2);color:var(--head)">✕</button></header>
+  <div id="trayList"></div>
+  <footer>
+    <input id="trayName" placeholder="Your name" autocomplete="name">
+    <input id="trayRoom" placeholder="Room / block">
+    <button class="btn" id="traySend" type="button">Send order on WhatsApp</button>
+    <button class="link-btn" id="trayClear" type="button">Clear tray</button>
+  </footer>
+</aside>
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" aria-label="Back to top">↑</button>
+
+<main>
+<div class="page-head">
+  <div class="blob b1" style="opacity:.35"></div><div class="blob b2" style="opacity:.3"></div><div class="grain"></div>
+  <div class="container"><span class="eyebrow" style="color:var(--orange-l)">SKM Meal Station</span><h1>Our <em>Menu</em></h1><p>Filter by category, search for a favourite and add items to your pre-order tray.</p></div>
+</div>
+<section style="padding-top:3rem">
   <div class="container">
-    <input class="search" id="search" type="search" placeholder="Search e.g. Maggi, donuts…" aria-label="Search the menu">
-    <div class="filters" id="filters" role="group" aria-label="Menu categories"></div>
+    <div class="toolbar">
+      <div class="filters" id="filters" role="group" aria-label="Menu categories"></div>
+      <input class="search" id="search" type="search" placeholder="🔍 Search e.g. Maggi, donuts…" aria-label="Search the menu">
+    </div>
     <div class="items" id="items" aria-live="polite"></div>
-    <p class="empty" id="empty">No items match your search. Try another word.</p>
-    <p class="note">💡 Items marked <b>Freshly made</b> are prepared on the spot. Prices and daily availability can change, so please ask at the counter.</p>
+    <p class="empty" id="empty">😕 No items match your search. Try another word.</p>
+    <p class="note">💡 Tap <b>+ Add</b> to build your tray, then open the 🛒 and send it to the counter on WhatsApp. Prices and daily availability can change, so please check at the counter.</p>
   </div>
 </section>
 
-<footer>
+</main>
+
+<footer class="site">
   <div class="container">
-    <p><b>SKM Meal Station</b> · PES University Boys Hostel, Ring Road, Bengaluru</p>
-    <p>Student project (Web Development) · Built with the owner's permission · &copy; <span id="year"></span></p>
+    <div class="cols">
+      <div><h4>SKM Meal Station</h4><p>The Ultimate Soul Food, served at the PES University Boys Hostel, Ring Road, Bengaluru.</p></div>
+      <div><h4>Explore</h4><a href="index.html">Home</a><a href="menu.html">Menu</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+      <div><h4>Hours</h4><p>Every day<br>9:00 AM – 11:00 PM<br>Later during exams</p></div>
+    </div>
+    <div class="big" aria-hidden="true">SKM</div>
+    <div class="copy">Student project for Web Development · Built with the owner's permission · &copy; <span id="year"></span></div>
   </div>
 </footer>
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/vendor/lenis.min.js"></script>
 <script src="js/script.js"></script>
 </body>
 </html>

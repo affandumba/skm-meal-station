@@ -5,72 +5,147 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home | SKM Meal Station</title>
 <meta name="description" content="SKM Meal Station: hot snacks, bakery items, ice creams and more at the PES University Boys Hostel, Ring Road.">
+<meta name="theme-color" content="#14173A">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<div id="loader" aria-hidden="true"><div class="in"><img src="images/logo.png" alt=""><b>SKM Meal Station</b><div class="bar"><i></i></div></div></div>
+<div id="progress"></div>
+<div class="cursor"></div><div class="cursor-dot"></div>
 <header class="site">
   <div class="container nav">
     <a class="brand" href="index.html">
       <img src="images/logo.png" alt="SKM Meal Station logo">
       <span><b>SKM Meal Station</b><small>The Ultimate Soul Food</small></span>
     </a>
-    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
-    <nav id="nav"><ul><li><a href="index.html" class=active>Home</a></li><li><a href="menu.html">Menu</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+    <nav id="nav" aria-label="Main"><ul><li><a href="index.html" class=active>Home</a></li><li><a href="menu.html">Menu</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+    <div class="tools">
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle night mode">🌙</button>
+      <button class="icon-btn" id="trayBtn" aria-label="Open pre-order tray">🛒<span class="badge" id="trayBadge">0</span></button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    </div>
   </div>
 </header>
 
+<div id="scrim"></div>
+<aside id="tray" aria-label="Pre-order tray">
+  <header><h3>Your tray</h3><button class="icon-btn" id="trayClose" aria-label="Close tray" style="background:var(--surface-2);color:var(--head)">✕</button></header>
+  <div id="trayList"></div>
+  <footer>
+    <input id="trayName" placeholder="Your name" autocomplete="name">
+    <input id="trayRoom" placeholder="Room / block">
+    <button class="btn" id="traySend" type="button">Send order on WhatsApp</button>
+    <button class="link-btn" id="trayClear" type="button">Clear tray</button>
+  </footer>
+</aside>
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" aria-label="Back to top">↑</button>
+
+<main>
+
 <section class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grain"></div>
   <div class="container grid">
     <div>
       <div class="status" id="status"><i class="dot"></i><span>Checking hours…</span></div>
-      <h1>Hot bites &amp; cold treats, <span>right in your hostel.</span></h1>
-      <p>From steaming Maggi and rolls to ice creams and chocolates, SKM Meal Station keeps hostel students fed from morning to late night, and even later during exams.</p>
+      <h1>Hot bites &amp; cold treats, <em>right in your hostel.</em></h1>
+      <p class="lead">From steaming Maggi and rolls to ice creams and Gems chocolate, SKM Meal Station keeps the hostel fed from morning till late night, and even later during exams.</p>
       <div class="cta">
-        <a class="btn" href="menu.html">See the menu</a>
+        <a class="btn" href="menu.html">Explore the menu →</a>
         <a class="btn ghost" href="contact.html">Pre-order / enquire</a>
       </div>
     </div>
-    <figure><img src="images/sign.jpg" alt="SKM Meal Station signboard above the counter" width="800" height="600"></figure>
+    <div class="hero-art" aria-hidden="true">
+      <div class="plate"></div>
+      <img class="logo" src="images/logo.png" alt="">
+      <span class="float" style="top:2%;left:12%">🍜</span>
+      <span class="float" style="top:8%;right:2%">🍩</span>
+      <span class="float" style="top:44%;left:-6%">🍟</span>
+      <span class="float" style="bottom:12%;left:8%">🍦</span>
+      <span class="float" style="bottom:2%;right:14%">🌯</span>
+      <span class="float" style="top:46%;right:-6%">🍫</span>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll<i></i></div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track"><span>Maggi</span><span>Rolls</span><span>Sandwiches</span><span>Bread Omelette</span><span>Peri Peri Noodles</span><span>Peri Peri Fries</span><span>Puffs</span><span>Donuts</span><span>Cream Buns</span><span>Chips</span><span>Biscuits</span><span>Gems</span><span>Ice Creams</span><span>Softies</span><span>Cold Drinks</span><span>Cup Noodles</span><span>Maggi</span><span>Rolls</span><span>Sandwiches</span><span>Bread Omelette</span><span>Peri Peri Noodles</span><span>Peri Peri Fries</span><span>Puffs</span><span>Donuts</span><span>Cream Buns</span><span>Chips</span><span>Biscuits</span><span>Gems</span><span>Ice Creams</span><span>Softies</span><span>Cold Drinks</span><span>Cup Noodles</span></div></div>
+
+<section>
+  <div class="container">
+    <div class="split">
+      <div data-reveal>
+        <span class="eyebrow">The counter</span>
+        <h2 style="margin:.8rem 0 1rem">A small counter that never lets you go hungry.</h2>
+        <p class="lead">Two people run SKM Meal Station in shifts, so students can grab something hot, sweet or cold from the start of the day until late night. Exam week? The shutters stay up longer.</p>
+        <div class="cta" style="margin-top:1.8rem"><a class="btn dark" href="about.html">Our story →</a></div>
+      </div>
+      <div class="photo" data-reveal style="aspect-ratio:4/3"><img src="images/sign.jpg" alt="SKM Meal Station signboard above the counter"></div>
+    </div>
+    <div class="stats">
+      <div class="stat" data-reveal><b data-stat="items" data-count="0">0</b><span>Items on the menu</span></div>
+      <div class="stat" data-reveal><b data-stat="cats" data-count="0">0</b><span>Food categories</span></div>
+      <div class="stat" data-reveal><b data-count="14" data-suffix="h">0</b><span>Open every day</span></div>
+      <div class="stat" data-reveal><b data-count="2">0</b><span>People on shift</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--surface-2)">
+  <div class="container">
+    <div class="sec-head">
+      <div data-reveal><span class="eyebrow">What we serve</span><h2 style="margin-top:.8rem">Pick your craving</h2></div>
+      <a class="btn dark" href="menu.html" data-reveal>Full menu →</a>
+    </div>
+    <div class="cats" id="catGrid"></div>
   </div>
 </section>
 
 <section>
   <div class="container">
-    <p class="eyebrow">What we serve</p>
-    <h2>Something for every craving</h2>
-    <p class="lead">A quick look at our five counters. Open the menu for everything we have.</p>
-    <div class="cards">
-      <div class="card"><div class="ico">🍜</div><h3>Hot &amp; Fresh</h3><p>Maggi, rolls, sandwiches, bread omelette, peri peri noodles and fries.</p></div>
-      <div class="card"><div class="ico">🥐</div><h3>Bakery</h3><p>Puffs, donuts and soft cream buns.</p></div>
-      <div class="card"><div class="ico">🥔</div><h3>Packaged Snacks</h3><p>Chips, biscuits, jams and Gems chocolate.</p></div>
-      <div class="card"><div class="ico">🍦</div><h3>Cold Treats</h3><p>Ice creams, softies and cold drinks.</p></div>
-      <div class="card"><div class="ico">🍲</div><h3>Instant</h3><p>Cup noodles for the 2 AM study session.</p></div>
+    <div style="text-align:center" data-reveal><span class="eyebrow">A day at SKM</span><h2 style="margin-top:.8rem">From first bell to last bite</h2></div>
+    <div class="timeline">
+      <div class="rail"></div><div class="fill"></div>
+      <div class="t-item"><time>9:00 AM</time><h3>Shutters up</h3><p>The counter opens and the first Maggi of the day hits the pan.</p></div>
+      <div class="t-item"><time>MIDDAY</time><h3>Between-class bites</h3><p>Rolls, sandwiches and bread omelettes for quick refuels.</p></div>
+      <div class="t-item"><time>EVENING</time><h3>Treat o'clock</h3><p>Ice creams, softies, puffs, donuts and cream buns after a long day.</p></div>
+      <div class="t-item"><time>NIGHT</time><h3>Late-night fuel</h3><p>Peri peri fries and noodles, cup noodles and cold drinks for the night owls.</p></div>
+      <div class="t-item"><time>11:00 PM+</time><h3>Closing time (later in exams)</h3><p>Timings stretch during exam weeks, because revision runs late.</p></div>
     </div>
   </div>
 </section>
 
-<section class="alt">
-  <div class="container split">
-    <div>
-      <p class="eyebrow">Why students love it</p>
-      <h2>Open early, open late</h2>
-      <p class="lead">Doors open at 9 AM and stay open until about 11 PM. During exam weeks the counter runs even later, because late-night revision needs snacks.</p>
-      <br>
-      <a class="btn" href="about.html">About us</a>
-    </div>
-    <div class="cards" style="margin:0">
-      <div class="card"><div class="ico">⏰</div><h3>9 AM – 11 PM</h3><p>Two people run the counter in shifts.</p></div>
-      <div class="card"><div class="ico">📚</div><h3>Exam-time hours</h3><p>Extended timings during exams.</p></div>
-    </div>
+<section class="night">
+  <div class="stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="container" style="position:relative">
+    <span class="moon" aria-hidden="true">🌙</span>
+    <h2 data-reveal>Exam week? We've got you.</h2>
+    <p class="lead" data-reveal>Build a pre-order tray from the menu and send it to the counter on WhatsApp, so your Maggi is ready when your chapter ends.</p>
+    <div class="cta" style="justify-content:center" data-reveal><a class="btn" href="menu.html">Start a pre-order →</a><a class="btn ghost" href="contact.html">Ask a question</a></div>
   </div>
 </section>
 
-<footer>
+</main>
+
+<footer class="site">
   <div class="container">
-    <p><b>SKM Meal Station</b> · PES University Boys Hostel, Ring Road, Bengaluru</p>
-    <p>Student project (Web Development) · Built with the owner's permission · &copy; <span id="year"></span></p>
+    <div class="cols">
+      <div><h4>SKM Meal Station</h4><p>The Ultimate Soul Food, served at the PES University Boys Hostel, Ring Road, Bengaluru.</p></div>
+      <div><h4>Explore</h4><a href="index.html">Home</a><a href="menu.html">Menu</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+      <div><h4>Hours</h4><p>Every day<br>9:00 AM – 11:00 PM<br>Later during exams</p></div>
+    </div>
+    <div class="big" aria-hidden="true">SKM</div>
+    <div class="copy">Student project for Web Development · Built with the owner's permission · &copy; <span id="year"></span></div>
   </div>
 </footer>
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/vendor/lenis.min.js"></script>
 <script src="js/script.js"></script>
 </body>
 </html>
