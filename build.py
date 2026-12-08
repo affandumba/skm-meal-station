@@ -239,7 +239,7 @@ contact = head("Say <em>hello</em>", "Ask a question or send a pre-order. It ope
       <ul class="info-list">
         <li><div class="ic">📍</div><div><b>Location</b><span>PES University Boys Hostel, Ring Road, Bengaluru</span></div></li>
         <li><div class="ic">⏰</div><div><b>Hours</b><span>9:00 AM – 11:00 PM · longer during exams</span></div></li>
-        <li><div class="ic">💬</div><div><b>WhatsApp</b><span>Use the form, or send your tray from the menu page</span></div></li>
+        <li><div class="ic">💬</div><div><b>WhatsApp / Call</b><span><a href="https://wa.me/918861157806" target="_blank" rel="noopener">+91 88611 57806</a> · or use the form below</span></div></li>
       </ul>
       <p class="note">Walk-ins are always welcome. Use the form to pre-order or ask about an item.</p>
     </div>

@@ -3,7 +3,7 @@
 
 // >>> EDIT THESE when the owner confirms the real details <<<
 const CONFIG = {
-  whatsapp: "910000000000",   // country code + number, digits only (placeholder)
+  whatsapp: "918861157806",   // country code + number, digits only
   openHour: 9,                // 9:00 AM
   closeHour: 23               // 11:00 PM (extended during exams)
 };
