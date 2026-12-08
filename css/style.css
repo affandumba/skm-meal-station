@@ -218,8 +218,8 @@ header.site.scrolled .icon-btn,header.light .icon-btn{background:var(--surface-2
 .link-btn{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:.85rem}
 
 /* ---- toast ---- */
-#toast{position:fixed;bottom:1.6rem;left:50%;transform:translate(-50%,140%);background:var(--navy);color:#fff;padding:.8rem 1.4rem;border-radius:999px;font-weight:700;z-index:400;box-shadow:var(--shadow-lg);transition:transform .45s cubic-bezier(.22,1,.36,1);max-width:90vw}
-#toast.on{transform:translate(-50%,0)}
+#toast{position:fixed;bottom:1.6rem;left:50%;transform:translate(-50%,calc(100% + 3rem));opacity:0;background:var(--navy);color:#fff;padding:.8rem 1.4rem;border-radius:999px;font-weight:700;z-index:400;box-shadow:var(--shadow-lg);transition:transform .45s cubic-bezier(.22,1,.36,1);max-width:90vw}
+#toast.on{transform:translate(-50%,0);opacity:1}
 
 /* ---- about / split ---- */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
