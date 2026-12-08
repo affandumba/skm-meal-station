@@ -110,7 +110,7 @@ const CATS = Object.keys(CATALOG);
 const GRAD = Object.fromEntries(CATS.map((c, i) => [c, "g" + (i + 1)]));
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches || /[?&]staticb/.test(location.search);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches || /[?&]static(=|&|$)/.test(location.search);
 const hasGSAP = typeof gsap !== "undefined";
 
 /* ---------- data-driven home content ---------- */
